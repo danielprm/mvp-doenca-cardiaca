@@ -1,0 +1,110 @@
+:root {
+  --fundo: #f4f6f8;
+  --cartao: #ffffff;
+  --texto: #1f2933;
+  --suave: #616e7c;
+  --borda: #cbd2d9;
+  --azul: #1f6feb;
+  --azul-escuro: #1858bd;
+  --vermelho: #b42318;
+  --vermelho-fundo: #fef3f2;
+  --verde: #067647;
+  --verde-fundo: #ecfdf3;
+  --amarelo-fundo: #fffaeb;
+  --amarelo: #93370d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 { margin: 0 0 4px; font-size: 1.7rem; }
+.subtitulo { margin: 0 0 20px; color: var(--suave); }
+
+form {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+}
+
+.campo { display: flex; flex-direction: column; }
+.campo label { font-weight: 600; margin-bottom: 4px; }
+.campo small { color: var(--suave); margin-top: 4px; font-size: 0.82rem; }
+
+input, select {
+  padding: 9px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  font-size: 1rem;
+  background: #fff;
+  color: var(--texto);
+}
+
+input:focus, select:focus, button:focus-visible {
+  outline: 3px solid rgba(31, 111, 235, 0.35);
+  border-color: var(--azul);
+}
+
+.botoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+button.primario { background: var(--azul); color: #fff; }
+button.primario:hover { background: var(--azul-escuro); }
+button.primario:disabled { opacity: 0.6; cursor: wait; }
+button.secundario { background: #fff; color: var(--texto); border-color: var(--borda); }
+button.secundario:hover { background: var(--fundo); }
+
+.resultado {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border: 2px solid;
+}
+.resultado.oculto { display: none; }
+.resultado .titulo { font-size: 1.5rem; font-weight: 700; margin: 0; }
+.resultado p { margin: 6px 0 0; }
+.resultado ul { margin: 8px 0 0; padding-left: 20px; }
+
+.resultado.doenca { background: var(--vermelho-fundo); border-color: var(--vermelho); color: var(--vermelho); }
+.resultado.normal { background: var(--verde-fundo); border-color: var(--verde); color: var(--verde); }
+.resultado.erro { background: var(--amarelo-fundo); border-color: var(--amarelo); color: var(--amarelo); }
+
+.aviso {
+  margin-top: 20px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  color: var(--suave);
+  border-left: 4px solid var(--borda);
+  background: var(--cartao);
+}
+
+@media (max-width: 640px) {
+  .grade { grid-template-columns: 1fr; }
+  button { flex: 1 1 100%; }
+}

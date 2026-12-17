@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Predição de Doença Cardíaca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Predição de Doença Cardíaca</h1>
+      <p class="subtitulo">Preencha os dados do paciente e clique em "Prever".</p>
+    </header>
+
+    <form id="formulario" novalidate>
+      <div class="grade">
+        <div class="campo">
+          <label for="Age">Idade</label>
+          <input type="number" id="Age" name="Age" min="1" max="120" step="1" required>
+          <small>Em anos (1 a 120).</small>
+        </div>
+
+        <div class="campo">
+          <label for="Sex">Sexo</label>
+          <select id="Sex" name="Sex" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+          </select>
+          <small>Sexo biológico do paciente.</small>
+        </div>
+
+        <div class="campo">
+          <label for="ChestPainType">Tipo de dor no peito</label>
+          <select id="ChestPainType" name="ChestPainType" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="TA">Angina típica</option>
+            <option value="ATA">Angina atípica</option>
+            <option value="NAP">Dor não anginosa</option>
+            <option value="ASY">Assintomático</option>
+          </select>
+          <small>Característica da dor torácica relatada.</small>
+        </div>
+
+        <div class="campo">
+          <label for="RestingBP">Pressão arterial em repouso</label>
+          <input type="number" id="RestingBP" name="RestingBP" min="50" max="250" step="1">
+          <small>Em mm Hg (50 a 250). Deixe em branco se não foi medida.</small>
+        </div>
+
+        <div class="campo">
+          <label for="Cholesterol">Colesterol total</label>
+          <input type="number" id="Cholesterol" name="Cholesterol" min="50" max="700" step="1">
+          <small>Em mg/dl (50 a 700). Deixe em branco se não foi medido.</small>
+        </div>
+
+        <div class="campo">
+          <label for="FastingBS">Glicemia em jejum</label>
+          <select id="FastingBS" name="FastingBS" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="0">Até 120 mg/dl</option>
+            <option value="1">Acima de 120 mg/dl</option>
+          </select>
+          <small>Açúcar no sangue após jejum.</small>
+        </div>
+
+        <div class="campo">
+          <label for="RestingECG">Eletrocardiograma em repouso</label>
+          <select id="RestingECG" name="RestingECG" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Normal">Normal</option>
+            <option value="ST">Anormalidade da onda ST-T</option>
+            <option value="LVH">Hipertrofia do ventrículo esquerdo</option>
+          </select>
+          <small>Resultado do ECG feito em repouso.</small>
+        </div>
+
+        <div class="campo">
+          <label for="MaxHR">Frequência cardíaca máxima</label>
+          <input type="number" id="MaxHR" name="MaxHR" min="50" max="230" step="1" required>
+          <small>Batimentos por minuto atingidos (50 a 230).</small>
+        </div>
+
+        <div class="campo">
+          <label for="ExerciseAngina">Angina durante exercício</label>
+          <select id="ExerciseAngina" name="ExerciseAngina" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="N">Não</option>
+            <option value="Y">Sim</option>
+          </select>
+          <small>Dor no peito provocada por esforço físico.</small>
+        </div>
+
+        <div class="campo">
+          <label for="Oldpeak">Depressão do segmento ST (Oldpeak)</label>
+          <input type="number" id="Oldpeak" name="Oldpeak" min="-3" max="7" step="0.1" required>
+          <small>Alteração do ECG no esforço, em relação ao repouso (-3,0 a 7,0).</small>
+        </div>
+
+        <div class="campo">
+          <label for="ST_Slope">Inclinação do segmento ST</label>
+          <select id="ST_Slope" name="ST_Slope" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Up">Ascendente</option>
+            <option value="Flat">Plana</option>
+            <option value="Down">Descendente</option>
+          </select>
+          <small>Forma da curva do ECG no pico do exercício.</small>
+        </div>
+      </div>
+
+      <div class="botoes">
+        <button type="submit" id="btn-prever" class="primario">Prever</button>
+        <button type="button" id="btn-exemplo" class="secundario">Preencher exemplo</button>
+        <button type="reset" id="btn-limpar" class="secundario">Limpar</button>
+      </div>
+    </form>
+
+    <section id="resultado" class="resultado oculto" role="status" aria-live="polite"></section>
+
+    <p class="aviso">Resultado de um modelo de apoio à decisão. Não substitui avaliação médica.</p>
+  </main>
+  <script src="scripts.js"></script>
+</body>
+</html>
